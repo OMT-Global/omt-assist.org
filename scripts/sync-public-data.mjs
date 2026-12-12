@@ -62,25 +62,13 @@ async function main() {
   await writeJson("projects.json", projects);
   await writeJson("resume.json", resume);
 
-  const sitePages = [
-    { loc: "https://omt-assist.org/", priority: "1.00" },
-    { loc: "https://omt-assist.org/about", priority: "0.80" },
-    { loc: "https://omt-assist.org/projects", priority: "0.80" },
-    { loc: "https://omt-assist.org/resume", priority: "0.80" },
-    { loc: "https://omt-assist.org/contact", priority: "0.75" },
-    { loc: "https://omt-assist.org/profile.json", priority: "0.50" },
-    { loc: "https://omt-assist.org/projects.json", priority: "0.50" },
-    { loc: "https://omt-assist.org/resume.json", priority: "0.50" }
-  ];
-
-  const lastModified = projects.generatedAt;
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">\n${sitePages
-    .map(
-      ({ loc, priority }) =>
-        `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastModified}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`
-    )
-    .join("\n")}\n</urlset>\n`;
-
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://omt-assist.org/</loc>
+  </url>
+</urlset>
+`;
   await writeFile(path.join(publicDir, "sitemap.xml"), sitemap, "utf8");
 
   const robots = [
@@ -93,8 +81,8 @@ async function main() {
   await writeFile(path.join(publicDir, "robots.txt"), robots, "utf8");
 
   const securityTxt = [
-    "Contact: https://omt-assist.org/contact",
-    "Expires: 2026-12-31T23:59:59Z",
+    "Contact: https://github.com/OMT-Global/omt-assist.org/security/advisories/new",
+    "Expires: 2027-11-30T23:59:59Z",
     "Preferred-Languages: en",
     "Canonical: https://omt-assist.org/.well-known/security.txt",
     ""

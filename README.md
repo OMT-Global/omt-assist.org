@@ -1,6 +1,6 @@
 # omt-assist.org
 
-Private operations assistance and agent-readable site for `omt-assist.org`.
+Public landing page and machine-readable description of OMT Assist, a private family assistant. Everything in this repository and static export is public. Never add family records, agent credentials, internal endpoints or private instructions.
 
 ## Tech stack
 
@@ -37,26 +37,20 @@ Private operations assistance and agent-readable site for `omt-assist.org`.
 ## Running locally
 
 ```bash
-npm install
+npm ci
 npm run sync:data
 npm run dev
 ```
 
-## Deployment to Cloudflare Pages
+## Public contracts
 
-1. Connect repository to Cloudflare Pages.
-2. Set framework preset to Next.js.
-3. Use build command:
-   - `npm run build`
-4. Set output directory:
-   - `out`
-5. Add custom domain:
-   - `omt-assist.org`
-   - `www.omt-assist.org`
+The only public HTML page in the sitemap is the homepage. The JSON files remain available at their original URLs. `agent-profile.json` and `profile.json` are identical and state that there are no public actions. The legacy résumé document retains the original keys with empty history and skills. Authorization belongs in the separate service handling an action.
 
-### Automated push deployment (GitHub Actions)
+Edit the source JSON in `content/` and metadata in `scripts/sync-public-data.mjs`, then run `npm run sync:data` and commit the matching files in `public/`. Run `npm run ci` before submitting changes. The build downloads Google Fonts and verifies the static export with `scripts/check-site.mjs`.
 
-This repo includes `.github/workflows/pages-deploy.yml` which runs on push to `main` and deploys `out` to Cloudflare Pages.
+## Cloudflare Pages
+
+GitHub Actions publishes the checked `out/` directory from the production branch `main` to the Pages project `omt-assist-org`. Keep Cloudflare DNS authoritative for both the root and www hostnames. The zone redirects www to the root over HTTPS with status 308, preserving the path and query. This rule is managed in Cloudflare, outside the static export.
 
 Required repository secrets:
 - `CLOUDFLARE_API_TOKEN`
@@ -65,7 +59,7 @@ Required repository secrets:
 Expected Pages project name in workflow:
 - `omt-assist-org` by default (can be overridden via GitHub Actions variable `CLOUDFLARE_PAGES_PROJECT`).
 
-If your project name is different, set `CLOUDFLARE_PAGES_PROJECT` in GitHub Actions variables, or update `projectName` in the workflow.
+Set `CLOUDFLARE_PAGES_PROJECT` in GitHub Actions variables to override the project name.
 
 ### Provisioning the Cloudflare deploy token (scripted)
 
@@ -84,36 +78,10 @@ This script:
 - Sets GitHub Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 - Sets GitHub Actions variable: `CLOUDFLARE_PAGES_PROJECT`
 
-## DNS setup for `omt-assist.org` purchased at Porkbun
+## Verification and maintenance
 
-You have two production-ready options.
-
-### Option 1 (Recommended): Keep DNS at Porkbun
-
-1. In Cloudflare Pages, add custom domains for:
-   - `omt-assist.org`
-   - `www.omt-assist.org`
-2. Cloudflare Pages will show target hostnames (example form: `<project-name>.pages.dev`).
-3. In Porkbun DNS:
-   - Create a DNS record for `www`:
-     - Type: `CNAME`
-     - Name: `www`
-     - Value: `<your-project>.pages.dev`
-   - For root `@`, create one of:
-     - `CNAME`-flattened/`ALIAS` record to `<your-project>.pages.dev` (if your DNS plan supports it), or
-     - `URL Redirect` from `@` -> `www.omt-assist.org`.
-4. In Cloudflare Pages, wait for verification and enable HTTPS.
-
-### Option 2 (Most deterministic): Move DNS to Cloudflare
-
-1. Add `omt-assist.org` to Cloudflare as a new zone.
-2. Cloudflare will provide nameservers (for example `xxxx.ns.cloudflare.com`, `yyyy.ns.cloudflare.com`).
-3. In Porkbun, replace domain nameservers with Cloudflare nameservers.
-4. In Cloudflare DNS, add or confirm records from Pages wizard for:
-   - `omt-assist.org` -> `<your-project>.pages.dev`
-   - `www.omt-assist.org` -> `<your-project>.pages.dev`
-5. Enable SSL mode (automatic) and force HTTPS.
-
-Notes:
-- Keep TTL near default unless you are coordinating a change window.
-- SSL/TLS certificate issuance can take a few minutes after DNS propagation.
+- Run `npm run check:live` after deployment. It checks the production homepage, www redirect, JSON contracts, sitemap, robots and security contact. The live check expects the current source version to have shipped.
+- Review the private reporting link and confirm GitHub private vulnerability reporting is enabled before renewing `security.txt`. Set the expiry less than one year ahead. The checker warns by failing within 30 days of expiry. Keep a separate calendar reminder since GitHub may disable schedules on inactive public repositories.
+- Check the homepage at 390, 768 and 1280 px with reduced motion on and off. The illustration should stay horizontally centered on phones and tablets and vertically centered on desktop.
+- Review dependency and GitHub Action updates monthly. Check release notes, run `npm ci` and `npm run ci`, and inspect the deployed site after changes.
+- See [domain maintenance](docs/domain-maintenance.md) for provider checks and rollback procedures.

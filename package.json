@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "sync:data": "node scripts/sync-public-data.mjs",
+    "postbuild": "node scripts/check-site.mjs",
+    "check:live": "node scripts/check-site.mjs --live",
     "prebuild": "npm run sync:data",
     "test": "vitest run",
     "pretest": "npm run sync:data",

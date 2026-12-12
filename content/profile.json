@@ -1,11 +1,11 @@
 {
   "name": "OMT Assist",
   "handle": "omt-assist",
-  "title": "Operations assistance and automation surface for OMT Global",
-  "bio": "A private OMT Global assistance surface for operational workflows, implementation notes, and agent-readable project context.",
-  "location": "United States",
+  "title": "Private family assistant",
+  "bio": "OMT Assist helps a family coordinate everyday tasks. This public site provides a description only.",
+  "location": "",
   "website": "https://omt-assist.org",
-  "updatedAt": "2026-04-21T00:00:00Z",
+  "updatedAt": "2026-12-12T00:00:00Z",
   "socials": [
     {
       "label": "GitHub",
@@ -13,14 +13,15 @@
       "handle": "OMT-Global/omt-assist.org"
     }
   ],
-  "availability": "Private OMT Global workspace.",
+  "availability": "Family members and approved agents only.",
   "skills": [
-    "Operational Workflow",
-    "Agent Context",
-    "Automation",
-    "Runbooks",
-    "Project Notes"
+    "Everyday coordination"
   ],
   "contactVisibility": "private",
-  "certifications": []
+  "certifications": [],
+  "schemaVersion": 1,
+  "access": {
+    "publicActions": [],
+    "privateAccess": "Requires separate authorization."
+  }
 }
