@@ -56,9 +56,6 @@ Required repository secrets:
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 
-Expected Pages project name in workflow:
-- `omt-assist-org` by default (can be overridden via GitHub Actions variable `CLOUDFLARE_PAGES_PROJECT`).
-
 Set `CLOUDFLARE_PAGES_PROJECT` in GitHub Actions variables to override the project name.
 
 ### Provisioning the Cloudflare deploy token (scripted)
