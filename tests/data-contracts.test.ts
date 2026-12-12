@@ -14,7 +14,14 @@ describe("machine-readable payloads", () => {
 
   it("exports profile payload contract", () => {
     const profile: ProfilePayload = JSON.parse(readFileSync(join(root, "public", "profile.json"), "utf8"));
+    const agent = JSON.parse(readFileSync(join(root, "public", "agent-profile.json"), "utf8"));
+    expect(agent).toEqual(profile);
     expect(profile.name).toBe("OMT Assist");
+    expect(profile.title).toBe("Private family assistant");
+    expect(profile.contactVisibility).toBe("private");
+    expect(profile).not.toHaveProperty("email");
+    expect(profile.schemaVersion).toBe(1);
+    expect(profile.access.publicActions).toEqual([]);
     expect(isoDate(profile.updatedAt)).toBe(true);
     expect(Array.isArray(profile.socials)).toBe(true);
     expect(profile.socials.length).toBeGreaterThan(0);
@@ -39,7 +46,7 @@ describe("machine-readable payloads", () => {
     expect(Array.isArray(resumePayload.education)).toBe(true);
     expect(Array.isArray(resumePayload.skills.technical)).toBe(true);
     expect(Array.isArray(resumePayload.patents)).toBe(true);
-    expect(resumePayload.experience[0]?.org).toBe("OMT Global");
+    expect(resumePayload.experience).toEqual([]);
     expect(isoDate(resumePayload.updatedAt)).toBe(true);
     expect(resumePayload.links.find((link) => link.label === "GitHub")?.url).toBe(
       "https://github.com/OMT-Global/omt-assist.org"
@@ -51,7 +58,10 @@ describe("machine-readable payloads", () => {
     const sitemap = readFileSync(join(root, "public", "sitemap.xml"), "utf8");
     const security = readFileSync(join(root, "public", ".well-known/security.txt"), "utf8");
     expect(robots).toContain("Sitemap: https://omt-assist.org/sitemap.xml");
-    expect(sitemap).toContain("<urlset");
-    expect(security).toContain("Contact: https://omt-assist.org/contact");
+    const xml = new DOMParser().parseFromString(sitemap, "application/xml");
+    expect(xml.documentElement.getAttribute("xmlns")).toBe("http://www.sitemaps.org/schemas/sitemap/0.9");
+    expect(Array.from(xml.querySelectorAll("loc"), item => item.textContent)).toEqual(["https://omt-assist.org/"]);
+    expect(security).toContain("Contact: https://github.com/OMT-Global/omt-assist.org/security/advisories/new");
+    expect(security).toContain("Canonical: https://omt-assist.org/.well-known/security.txt");
   });
 });

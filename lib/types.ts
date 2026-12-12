@@ -19,6 +19,11 @@ export type ProfilePayload = {
   pronouns?: string;
   skills: string[];
   certifications?: string[];
+  schemaVersion: number;
+  access: {
+    publicActions: string[];
+    privateAccess: string;
+  };
   contactVisibility?: ContactVisibility;
   email?: string;
 };

@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://omt-assist.org/" }
+};
+
 const fireflies = [
   { x: "9%", y: "22%", delay: "-2.1s", duration: "8s" },
   { x: "18%", y: "68%", delay: "-5.4s", duration: "11s" },

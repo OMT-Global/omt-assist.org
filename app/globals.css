@@ -1217,3 +1217,9 @@ a {
     transform: translateY(-50%);
   }
 }
+
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .orbit-world {
+    transform: translateX(50%);
+  }
+}

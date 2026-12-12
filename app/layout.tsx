@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: "OMT Assist",
     template: "%s | OMT Assist"
   },
-  description: "The day, gently handled.",
+  description: "OMT Assist is a private family assistant. The day, gently handled.",
   manifest: "/site.webmanifest",
   icons: {
     icon: [
